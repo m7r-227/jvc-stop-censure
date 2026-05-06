@@ -38,7 +38,8 @@ function initHiddenMessages() {
             if (url.includes('#jvc_')) {
                 const encrypted = url.split('#jvc_').pop();
                 const decypted = atob(encrypted);
-                displaySecretMessage(message, decypted)
+                const html = addStickers(decypted);
+                displaySecretMessage(message, html);
             }
         }
     }
@@ -122,4 +123,28 @@ function displaySecretMessage(postContainer, text) {
     card.style.marginBottom = '0';
 
     postContainer.insertAdjacentHTML('afterend', html);
+}
+
+function addStickers(text) {
+    const links = [
+        /^https?:\/\/(?:.*?\.)noelshack.com/,
+        /^https:\/\/risibank.fr\/cache\/medias/
+    ];
+
+    const urls = getMessageUrls(text);
+
+    for (const url of urls) {
+        for (const regex of links) {
+            if (regex.test(url)) {
+                const html = `
+                    <a href="${url}" target="_blank" class="xXx risibank-image-enhancer-link" style="position: relative;">
+                        <img class="message__urlImg message__urlImgSticker" src="${url}" loading="lazy"  sizes="90px">
+                    </a>
+                `
+                text = text.replace(url, html);
+            }
+        }
+    }
+
+    return text;
 }
