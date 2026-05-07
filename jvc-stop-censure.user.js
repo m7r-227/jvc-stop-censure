@@ -4,6 +4,7 @@
 // @description  Permet de chiffrer des messages dans les stickers
 // @author       m7r-227
 // @match        https://*.jeuxvideo.com/forums/*
+// @run-at       document-idle
 // @downloadURL  https://github.com/m7r-227/jvc-stop-censure/raw/refs/heads/main/jvc-stop-censure.user.js
 // @updateURL    https://github.com/m7r-227/jvc-stop-censure/raw/refs/heads/main/jvc-stop-censure.user.js
 // ==/UserScript==
